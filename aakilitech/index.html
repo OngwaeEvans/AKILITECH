@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AkiliTech - AI, Deep Learning & Robotics | Kenya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AkiliTech is Kenya’s frontier AI, deep learning, and robotics company building intelligent systems for Africa’s future." />
+
+  <style>
+    :root {
+      --bg-main: #02030a;
+      --bg-glass: rgba(10, 20, 40, 0.55);
+      --primary: #7cfffb;
+      --secondary: #5f7cff;
+      --accent: #ff3d81;
+      --text-main: #eaf2ff;
+      --text-muted: #9aa4c7;
+      --glow: 0 0 20px rgba(124, 255, 251, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, #0a1230, transparent 40%),
+        radial-gradient(circle at 80% 80%, #120a2a, transparent 45%),
+        var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Animated background grid */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,255,251,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,255,251,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: moveGrid 40s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveGrid {
+      from { background-position: 0 0; }
+      to { background-position: 600px 600px; }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(2,3,10,0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      border-bottom: 1px solid rgba(124,255,251,0.1);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--primary);
+      text-shadow: var(--glow);
+    }
+
+    nav a {
+      margin-left: 22px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .lang-toggle {
+      margin-left: 22px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      padding: 120px 6% 80px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+      text-shadow: var(--glow);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 34px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions a {
+      display: inline-block;
+      margin-right: 16px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #02030a;
+      box-shadow: var(--glow);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    /* Animated AI Core */
+    .ai-core {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      margin: auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,255,251,0.35), rgba(2,3,10,0) 60%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .ai-core::before,
+    .ai-core::after {
+      content: "";
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 1px solid rgba(124,255,251,0.25);
+      animation: rotate 18s linear infinite;
+    }
+
+    .ai-core::after {
+      inset: -50px;
+      border-color: rgba(95,124,255,0.25);
+      animation-duration: 28s;
+      animation-direction: reverse;
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 30px rgba(124,255,251,0.35); }
+      50% { box-shadow: 0 0 70px rgba(124,255,251,0.7); }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    section {
+      padding: 90px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 34px;
+      border: 1px solid rgba(124,255,251,0.12);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      margin: 0 6% 90px;
+      padding: 80px 6%;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(124,255,251,0.12), rgba(95,124,255,0.12));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(124,255,251,0.2);
+    }
+
+    .cta h2 {
+      font-size: 2.3rem;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    footer {
+      background: #010208;
+      padding: 50px 6% 40px;
+      border-top: 1px solid rgba(124,255,251,0.1);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    footer h4 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    footer p, footer a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-actions a {
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header>
+  <div class="logo">AKILITECH</div>
+  <nav>
+    <a href="#domains" data-en="Domains" data-sw="Sekta">Domains</a>
+    <a href="#vision" data-en="Vision" data-sw="Dira">Vision</a>
+    <a href="#contact" data-en="Contact" data-sw="Mawasiliano">Contact</a>
+    <button class="lang-toggle" onclick="toggleLang()">SW</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1 data-en="Engineering <span>Intelligence</span> for the African Future"
+        data-sw="Tunatengeneza <span>Akili</span> kwa Mustakabali wa Afrika">
+      Engineering <span>Intelligence</span> for the African Future
+    </h1>
+    <p data-en="AkiliTech is a next-generation Kenyan AI, deep learning, and robotics company building autonomous systems, cognitive machines, and intelligent infrastructure."
+       data-sw="AkiliTech ni kampuni ya Kenya ya AI, deep learning, na roboti inayojenga mifumo huru, mashine zenye akili, na miundombinu mahiri.">
+      AkiliTech is a next-generation Kenyan AI, deep learning, and robotics company building autonomous systems, cognitive machines, and intelligent infrastructure.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary" data-en="Build With Us" data-sw="Jenga Nasi">Build With Us</a>
+      <a href="#domains" class="btn-outline" data-en="Explore Capabilities" data-sw="Gundua Uwezo">Explore Capabilities</a>
+    </div>
+  </div>
+
+  <div class="ai-core"></div>
+</section>
+
+<section id="domains">
+  <div class="section-title">
+    <h2 data-en="Core Intelligence Domains" data-sw="Msingi wa Akili">Core Intelligence Domains</h2>
+    <p data-en="AkiliTech operates at the intersection of software intelligence, embodied machines, and autonomous decision systems."
+       data-sw="AkiliTech inafanya kazi kwenye makutano ya programu mahiri, mashine halisi, na mifumo huru ya maamuzi.">
+      AkiliTech operates at the intersection of software intelligence, embodied machines, and autonomous decision systems.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Artificial Intelligence</h3>
+      <p>Custom AI models, large-scale learning systems, and cognitive architectures.</p>
+    </div>
+    <div class="card">
+      <h3>Deep Learning</h3>
+      <p>Computer vision, speech, predictive systems, and neural networks.</p>
+    </div>
+    <div class="card">
+      <h3>Robotics</h3>
+      <p>Autonomous robots, drones, industrial automation, and smart machines.</p>
+    </div>
+    <div class="card">
+      <h3>AI Infrastructure</h3>
+      <p>Edge AI, data pipelines, and scalable intelligence platforms.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="section-title">
+    <h2 data-en="Our Vision" data-sw="Dira Yetu">Our Vision</h2>
+    <p>
+      To make Kenya a continental leader in artificial intelligence and robotics by building original, export-ready intelligent systems owned and engineered in Africa.
+    </p>
+  </div>
+</section>
+
+<div class="cta">
+  <h2 data-en="The Future Is Thinking. Let’s Build It."
+      data-sw="Mustakabali Unafikiri. Tujenge Pamoja.">
+    The Future Is Thinking. Let’s Build It.
+  </h2>
+  <p data-en="Researchers, engineers, partners, and investors are welcome."
+     data-sw="Watafiti, wahandisi, washirika, na wawekezaji wanakaribishwa.">
+    Researchers, engineers, partners, and investors are welcome.
+  </p>
+  <a href="mailto:hevloystakeastepnow@gmail.com" class="btn-primary">Contact AkiliTech</a>
+</div>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4>AkiliTech</h4>
+      <p>AI - Deep Learning - Robotics</p>
+      <p>Kenya - Africa</p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:hevloystakeastepnow@gmail.com">Email</a>
+      <a href="https://t.me/+mOknlHIP5tZkOGQ0" target="_blank">Telegram</a>
+      <a href="https://linktr.ee/EvansOngwaeOnchoke" target="_blank">Contact Page</a>
+    </div>
+
+    <div>
+      <h4>Focus</h4>
+      <p>AI Systems</p>
+      <p>Autonomous Robotics</p>
+      <p>Intelligent Infrastructure</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 AkiliTech - Intelligence Engineered in Kenya
+  </div>
+</footer>
+
+<script>
+  let currentLang = "en";
+
+  function toggleLang() {
+    currentLang = currentLang === "en" ? "sw" : "en";
+    document.querySelector(".lang-toggle").innerText = currentLang === "en" ? "SW" : "EN";
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.innerHTML = el.getAttribute("data-" + currentLang);
+    });
+  }
+</script>
+
+</body>
+</html>
